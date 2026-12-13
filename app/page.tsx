@@ -9,6 +9,7 @@ import {
   Monitor,
   Settings,
 } from "lucide-react"
+import { ContactForm } from "@/components/contact-form"
 
 const SITE_URL = "https://rentbyte.cl"
 const EMAIL = "contacto@rentbyte.cl"
@@ -514,13 +515,13 @@ export default function RentBytePage() {
 
         <section id="contact" className="px-6 py-[84px]" aria-labelledby="contact-heading">
           <div className="mx-auto max-w-[1200px] overflow-hidden rounded-[22px] bg-[#0f1a2e]">
-            <div className="relative grid gap-8 px-6 py-12 sm:px-10 lg:grid-cols-[1.3fr_1fr] lg:px-14 lg:py-[68px]">
+            <div className="relative grid gap-8 px-6 py-12 sm:px-10 lg:grid-cols-[1fr_1.1fr] lg:gap-12 lg:px-14 lg:py-[68px]">
               <div
                 className="absolute inset-0 bg-cover bg-center opacity-[0.22]"
                 style={{ backgroundImage: "url(https://rentbyte.onrender.com/images/cta.jpg)" }}
                 aria-hidden="true"
               />
-              <div className="relative">
+              <div className="relative flex flex-col justify-center">
                 <h2
                   id="contact-heading"
                   className="font-display text-[32px] font-extrabold leading-tight tracking-[-0.02em] text-white sm:text-[40px]"
@@ -531,21 +532,19 @@ export default function RentBytePage() {
                   Cuéntanos las necesidades de tu organización y prepararemos una
                   propuesta técnica y comercial en menos de 48 horas.
                 </p>
-              </div>
-              <div className="relative flex flex-col items-start justify-center lg:items-end">
                 <a
                   href={MAILTO}
-                  className="inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#1656c9] px-6 py-3.5 text-[15px] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(22,86,201,0.5)] transition-colors duration-150 hover:bg-[#2f6fe0]"
+                  className="mt-6 inline-flex items-center gap-2 self-start text-[15px] font-semibold text-[#cdd8ea] hover:text-white"
                 >
-                  Solicitar cotización
                   <Mail className="h-4 w-4" aria-hidden="true" />
-                </a>
-                <a href={MAILTO} className="mt-4 text-[15px] font-semibold text-[#cdd8ea] hover:text-white">
                   {EMAIL}
                 </a>
-                <p className="mt-3 max-w-[280px] text-left text-[13.5px] leading-[1.55] text-[#8593ac] lg:text-right">
+                <p className="mt-3 max-w-[360px] text-[13.5px] leading-[1.55] text-[#8593ac]">
                   Respondemos consultas de empresas, instituciones públicas y procesos de licitación.
                 </p>
+              </div>
+              <div className="relative flex items-center">
+                <ContactForm fallbackEmail={EMAIL} />
               </div>
             </div>
           </div>
